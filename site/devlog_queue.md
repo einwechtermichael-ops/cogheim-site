@@ -27,7 +27,7 @@
 [x] (2026-11-25) Settled the Colossus stirring pose with its shoulders above the ground so the big guns show before it rises.
 [x] (2026-11-26) Decided the Auger picks its target by a roll of the dice, because it cannot chase two Striders at once.
 [x] (2026-11-27) The monument got a ring of market stalls at its foot and went into the world beside the lakes.
-[ ] (2026-11-28) The Blackjack got put together in the engine and I walked all the way round it for the first time.
+[x] (2026-11-28) The Blackjack got put together in the engine and I walked all the way round it for the first time.
 [ ] (2026-11-29) The Vector went from six legs to eight, one under the middle of each side, because that is how I always pictured it.
 [ ] (2026-11-30) Hung a projector of rotating lenses over the Grindwalker bridge map so it can throw holograms of whatever is in range.
 [ ] (2026-12-01) Moved the Grindwalker onto two new hulls and started carrying the whole city across.
