@@ -30,4 +30,4 @@
 [x] (2026-11-28) The Blackjack got put together in the engine and I walked all the way round it for the first time.
 [x] (2026-11-29) The Vector went from six legs to eight, one under the middle of each side, because that is how I always pictured it.
 [ ] (2026-11-30) Hung a projector of rotating lenses over the Grindwalker bridge map so it can throw holograms of whatever is in range.
-[ ] (2026-12-01) Moved the Grindwalker onto two new hulls and started carrying the whole city across.
+[x] (2026-12-01) Moved the Grindwalker onto two new hulls and started carrying the whole city across.
