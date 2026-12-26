@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Report a Bug | COGHEIM</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Report a bug in the COGHEIM demo.">
+<meta name="theme-color" content="#0C0F12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Saira:wght@300;400;600&family=Saira+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --iron:#0C0F12; --plate:#14191E; --frost:#2A4F6F; --ember:#E26A26; --amber:#FFB35C; --bronze:#B7903C;
+  --gold:#E8D08A; --steel:#4B515B; --ash:#A2A2A0; --parchment:#E8E2D4; --warn:#FFC9A8;
+  --display:'Cinzel',serif; --body:'Saira',sans-serif; --label:'Saira Condensed',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--iron);color:var(--parchment);font-family:var(--body);font-weight:400;line-height:1.6;font-size:1.05rem}
+a{color:var(--gold)}
+img{max-width:100%;display:block}
+.skip{position:absolute;left:-999px;top:0;background:var(--gold);color:var(--iron);padding:.6rem 1rem;z-index:10}
+.skip:focus{left:0}
+header.top{border-bottom:1px solid rgba(183,144,60,.25);background:rgba(12,15,18,.95)}
+.top-inner{max-width:760px;margin:0 auto;padding:.85rem 1.1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.top-inner img{width:140px;height:auto}
+.top-inner span{font-family:var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--ash);font-size:.85rem}
+.running-lights{height:3px;background:linear-gradient(90deg,transparent,#FFB35C 18%,#E26A26 50%,#FFB35C 82%,transparent)}
+main{max-width:760px;margin:0 auto;padding:2rem 1.1rem 4rem}
+.eyebrow{font-family:var(--label);font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--ember);font-size:.85rem}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(1.8rem,6vw,2.6rem);letter-spacing:.07em;color:var(--gold);margin:.4rem 0 .5rem}
+h2{font-family:var(--display);font-weight:700;font-size:1.15rem;letter-spacing:.08em;color:var(--gold);margin-bottom:.6rem}
+.lead{color:var(--parchment);margin-bottom:1.6rem}
+.plate{border:1px solid rgba(75,81,91,.7);border-top:3px solid var(--bronze);background:linear-gradient(180deg,rgba(42,79,111,.10),rgba(12,15,18,.4));padding:1.3rem 1.1rem;margin-bottom:1.3rem}
+.field{margin-bottom:1.25rem}
+.field:last-child{margin-bottom:0}
+label,legend{display:block;font-family:var(--label);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-size:1rem;margin-bottom:.35rem}
+.req{color:var(--amber);font-weight:600;text-transform:none;letter-spacing:0}
+.hint{color:var(--ash);font-size:.95rem;margin-bottom:.45rem}
+fieldset{border:0;min-width:0}
+input[type=text],textarea,select{width:100%;background:#0A0D10;color:var(--parchment);border:1px solid var(--steel);border-radius:3px;padding:.7rem .75rem;font:inherit}
+textarea{min-height:7.5rem;resize:vertical}
+input[type=file]{width:100%;color:var(--parchment);font:inherit;padding:.5rem 0}
+input[type=file]::file-selector-button{font:inherit;background:var(--plate);color:var(--gold);border:1px solid var(--bronze);border-radius:3px;padding:.5rem .9rem;margin-right:.8rem;cursor:pointer}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.5rem}
+.choice{display:flex;align-items:center;gap:.6rem;border:1px solid var(--steel);border-radius:3px;padding:.65rem .75rem;background:#0A0D10;cursor:pointer;font-family:var(--body);font-weight:400;letter-spacing:0;text-transform:none;color:var(--parchment);font-size:1rem;margin:0}
+.choice input{width:1.15rem;height:1.15rem;accent-color:var(--ember);flex-shrink:0}
+.choice:has(input:checked){border-color:var(--amber);background:rgba(226,106,38,.12)}
+.choice:has(input:focus-visible){outline:3px solid var(--amber);outline-offset:2px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.9rem}
+.grid2 label{font-size:.9rem}
+details{border:1px solid var(--steel);border-radius:3px;padding:.7rem .85rem;background:#0A0D10;margin-top:.5rem}
+summary{cursor:pointer;color:var(--gold);font-weight:600}
+details p,details li{color:var(--parchment);font-size:.98rem;margin-top:.6rem}
+details ul{padding-left:1.2rem}
+.consent{display:flex;gap:.7rem;align-items:flex-start}
+.consent input{width:1.3rem;height:1.3rem;margin-top:.25rem;accent-color:var(--ember);flex-shrink:0}
+.consent label{font-family:var(--body);font-weight:400;text-transform:none;letter-spacing:0;color:var(--parchment);font-size:1.02rem;margin:0}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.err{display:none;color:var(--warn);font-weight:600;margin-top:.4rem}
+.err::before{content:"Problem: "}
+.bad .err{display:block}
+.bad input[type=text],.bad textarea{border-color:var(--warn)}
+#summary{display:none;border:2px solid var(--warn);border-radius:3px;padding:1rem;margin-bottom:1.3rem;background:rgba(226,106,38,.10)}
+#summary.show{display:block}
+#summary h2{color:var(--warn)}
+#summary ul{padding-left:1.2rem}
+#summary a{color:var(--warn)}
+button.send{width:100%;font-family:var(--label);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:1.15rem;color:#fff;background:linear-gradient(180deg,#D87B35,#B5521C);border:1px solid #E8956A;border-radius:3px;padding:1rem;cursor:pointer;box-shadow:0 0 14px rgba(226,106,38,.3)}
+button.send[disabled]{opacity:.6;cursor:wait}
+#status{margin-top:1rem;min-height:1.5rem;color:var(--parchment)}
+#done{display:none;text-align:center;padding:2.5rem 1.1rem}
+#done.show{display:block}
+#done p.big{font-family:var(--display);font-size:clamp(1.4rem,5vw,2rem);color:var(--gold);letter-spacing:.05em;margin-bottom:1rem}
+#done .note{color:var(--warn);font-weight:600;margin-bottom:1rem}
+button.again{font:inherit;color:var(--gold);background:var(--plate);border:1px solid var(--bronze);border-radius:3px;padding:.7rem 1.2rem;cursor:pointer;margin-top:.6rem}
+footer{max-width:760px;margin:0 auto;padding:0 1.1rem 3rem;color:var(--ash);font-size:.9rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#form">Skip to the form</a>
+<header class="top">
+  <div class="top-inner">
+    <a href="/"><img src="cogheim-logo.webp" alt="COGHEIM home" width="560" height="190"></a>
+    <span>Demo testers</span>
+  </div>
+  <div class="running-lights" aria-hidden="true"></div>
+</header>
+
+<main>
+  <div id="formwrap">
+    <p class="eyebrow">Shakedown</p>
+    <h1 id="top" tabindex="-1">Report a Bug</h1>
+    <p class="lead">About 30 seconds. Only the first two questions and the box at the bottom are required.</p>
+
+    <div id="summary" role="alert" tabindex="-1" aria-labelledby="summary-h">
+      <h2 id="summary-h">Please fix these before sending</h2>
+      <ul id="summary-list"></ul>
+    </div>
+
+    <form id="form" novalidate>
+      <div class="plate">
+        <div class="field" id="f-kind">
+          <fieldset aria-describedby="e-kind">
+            <legend>What kind of problem? <span class="req">(required)</span></legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="kind" value="crash"> It closed or froze</label>
+              <label class="choice"><input type="radio" name="kind" value="stuck"> I got stuck</label>
+              <label class="choice"><input type="radio" name="kind" value="quest"> A quest did not work</label>
+              <label class="choice"><input type="radio" name="kind" value="sound"> Sound or voices</label>
+              <label class="choice"><input type="radio" name="kind" value="looks_wrong"> Something looks wrong</label>
+              <label class="choice"><input type="radio" name="kind" value="slow"> It ran badly</label>
+              <label class="choice"><input type="radio" name="kind" value="controls"> Controls</label>
+              <label class="choice"><input type="radio" name="kind" value="other"> Something else</label>
+            </div>
+          </fieldset>
+          <p class="err" id="e-kind">Pick the kind of problem.</p>
+        </div>
+
+        <div class="field" id="f-what">
+          <label for="what_happened">What happened? <span class="req">(required)</span></label>
+          <textarea id="what_happened" name="what_happened" maxlength="4000" aria-describedby="e-what" required></textarea>
+          <p class="err" id="e-what">Tell us what happened, in at least a few words.</p>
+        </div>
+
+        <div class="field">
+          <label for="what_doing">What were you doing just before?</label>
+          <textarea id="what_doing" name="what_doing" maxlength="2000" style="min-height:5rem"></textarea>
+        </div>
+
+        <div class="field">
+          <fieldset>
+            <legend>Does it happen again?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="repeats" value="once"> Only once</label>
+              <label class="choice"><input type="radio" name="repeats" value="sometimes"> Sometimes</label>
+              <label class="choice"><input type="radio" name="repeats" value="every_time"> Every time</label>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+
+      <div class="plate">
+        <div class="field" id="f-picture">
+          <label for="picture">Add a picture</label>
+          <p class="hint" id="h-picture">PNG, JPG or WebP, up to 8 MB. Pictures are kept exactly as you send them, so check that yours shows nothing private.</p>
+          <input type="file" id="picture" name="picture" accept="image/png,image/jpeg,image/webp" aria-describedby="h-picture e-picture">
+          <p class="err" id="e-picture"></p>
+        </div>
+
+        <div class="field" id="f-log">
+          <label for="log">Add the game's log file</label>
+          <p class="hint" id="h-log">Up to 7 MB.</p>
+          <input type="file" id="log" name="log" accept=".log,.txt,text/plain" aria-describedby="h-log e-log">
+          <p class="err" id="e-log"></p>
+          <details>
+            <summary>Where is the log file?</summary>
+            <p>Open the folder where you put the demo, then CogheimAlpha, Saved, Logs. The file is CogheimAlpha.log. Grab it before you start the game again, because the next start makes a new one.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="plate" id="fromgame" hidden>
+        <h2>From your game</h2>
+        <p class="hint">Your game filled these in. Change or clear anything that is wrong.</p>
+        <div class="grid2">
+          <div><label for="game_version">Game version</label><input type="text" id="game_version" maxlength="80"></div>
+          <div><label for="map">Map</label><input type="text" id="map" maxlength="160"></div>
+          <div><label for="quest">Quest</label><input type="text" id="quest" maxlength="200"></div>
+          <div><label for="place">Place</label><input type="text" id="place" maxlength="80"></div>
+          <div><label for="frame_rate">Frames a second</label><input type="text" id="frame_rate" maxlength="20"></div>
+          <div><label for="graphics_card">Graphics card</label><input type="text" id="graphics_card" maxlength="160"></div>
+        </div>
+      </div>
+
+      <div class="plate">
+        <div class="field">
+          <label for="contact">Can we ask you about it?</label>
+          <p class="hint" id="h-contact">Your Discord name or email. You can leave this empty.</p>
+          <input type="text" id="contact" name="contact" maxlength="200" autocomplete="off" aria-describedby="h-contact">
+        </div>
+
+        <div class="trap" aria-hidden="true">
+          <label for="leave_blank">Leave this empty</label>
+          <input type="text" id="leave_blank" name="leave_blank" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="field" id="f-consent">
+          <div class="consent">
+            <input type="checkbox" id="consent" name="consent" aria-describedby="e-consent" required>
+            <label for="consent">I am 18 or older, and Limitless Game Makers may keep this report and the files I add, as described under "What we keep". <span class="req">(required)</span></label>
+          </div>
+          <p class="err" id="e-consent">Tick the box to confirm you are 18 or older and that we may keep your report.</p>
+          <details>
+            <summary>What we keep</summary>
+            <ul>
+              <li>What you type here, the picture, the log file, and the game details shown on this page. Your contact is optional.</li>
+              <li>Windows names, computer names, account ids, email addresses and network addresses are removed from the log file before it is saved. This is automatic and could miss something.</li>
+              <li>Pictures are not cleaned. Check yours before you add it.</li>
+              <li>Your network address is not kept. It is scrambled to stop spam, and the scrambled version is thrown away the next day or at the next report after that.</li>
+              <li>Reports are stored with Supabase in the eastern United States. Only the studio can open them.</li>
+              <li>We keep reports for 12 months.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+
+      <button type="submit" class="send" id="send">Send report</button>
+      <p id="status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+
+  <div id="done" role="status" aria-live="polite" tabindex="-1">
+    <p class="big" id="done-msg"></p>
+    <p class="note" id="done-note" hidden></p>
+    <p>You can close this page and go back to the game.</p>
+    <button type="button" class="again" id="again">Report another bug</button>
+  </div>
+</main>
+
+<footer>
+  <p>COGHEIM is in development by Limitless Game Makers LLC. This page is for demo testers.</p>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var ENDPOINT = "https://epqfmgusvqjqdrhidocb.supabase.co/functions/v1/cogheim-feedback";
+  var CONSENT_VERSION = "2026-12";
+  var MAX_PICTURE = 8 * 1024 * 1024, MAX_LOG = 7 * 1024 * 1024;
+  var $ = function (id) { return document.getElementById(id); };
+  var params = new URLSearchParams(location.search);
+  var testing = params.get("test") === "1";
+
+  // Details handed over by the game. Set as input values only, never as HTML.
+  var fromGame = { version: "game_version", map: "map", quest: "quest", place: "place", fps: "frame_rate", gpu: "graphics_card" };
+  var any = false;
+  Object.keys(fromGame).forEach(function (k) {
+    var v = params.get(k);
+    if (v) { var el = $(fromGame[k]); el.value = v.slice(0, el.maxLength > 0 ? el.maxLength : 200); any = true; }
+  });
+  if (any) $("fromgame").hidden = false;
+
+  var REASONS = {
+    consent: ["f-consent", "consent", "Tick the box to confirm you are 18 or older and that we may keep your report."],
+    kind: ["f-kind", null, "Pick the kind of problem."],
+    what_happened: ["f-what", "what_happened", "Tell us what happened, in at least a few words."],
+    picture_too_large: ["f-picture", "picture", "That picture is larger than 8 MB. Choose a smaller one or remove it."],
+    picture_type: ["f-picture", "picture", "The picture must be a PNG, JPG or WebP file."],
+    log_too_large: ["f-log", "log", "That log file is larger than 7 MB. Remove it and send the report without it."],
+    log_type: ["f-log", "log", "That does not look like a text log file. Choose CogheimAlpha.log or remove it."]
+  };
+  var GENERAL = {
+    too_many: "We have had 25 reports from your connection today, which is the daily limit. Please try again tomorrow. Nothing you typed has been cleared.",
+    site: "This form only works on cogheim.com. Nothing you typed has been cleared.",
+    too_large: "The files are too large together. Remove one and try again. Nothing you typed has been cleared."
+  };
+
+  function clearErrors() {
+    document.querySelectorAll(".bad").forEach(function (n) { n.classList.remove("bad"); });
+    document.querySelectorAll("[aria-invalid]").forEach(function (n) { n.removeAttribute("aria-invalid"); });
+    $("summary").classList.remove("show");
+    $("summary-list").textContent = "";
+  }
+  function mark(reason) {
+    var r = REASONS[reason]; if (!r) return;
+    var box = $(r[0]); box.classList.add("bad");
+    box.querySelector(".err").textContent = r[2];
+    var target = r[1] ? $(r[1]) : box.querySelector("input");
+    target.setAttribute("aria-invalid", "true");
+    var li = document.createElement("li"), a = document.createElement("a");
+    a.href = "#" + target.id || "#form"; a.textContent = r[2];
+    a.addEventListener("click", function (e) { e.preventDefault(); target.focus(); });
+    li.appendChild(a); $("summary-list").appendChild(li);
+  }
+  function showSummary() { $("summary").classList.add("show"); $("summary").focus(); }
+  function general(text) {
+    var li = document.createElement("li"); li.textContent = text; $("summary-list").appendChild(li); showSummary();
+  }
+
+  function check() {
+    var bad = [];
+    if (!document.querySelector('input[name="kind"]:checked')) bad.push("kind");
+    if ($("what_happened").value.trim().length < 5) bad.push("what_happened");
+    var p = $("picture").files[0], l = $("log").files[0];
+    if (p && p.size > MAX_PICTURE) bad.push("picture_too_large");
+    else if (p && ["image/png", "image/jpeg", "image/webp"].indexOf(p.type) < 0) bad.push("picture_type");
+    if (l && l.size > MAX_LOG) bad.push("log_too_large");
+    if (!$("consent").checked) bad.push("consent");
+    return bad;
+  }
+
+  var kindRadios = document.querySelectorAll('input[name="kind"]');
+  kindRadios.forEach(function (r, i) { if (!r.id) r.id = "kind_" + i; });
+
+  $("form").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    clearErrors();
+    var bad = check();
+    if (bad.length) { bad.forEach(mark); showSummary(); return; }
+
+    var val = function (id) { return $(id).value.trim(); };
+    var rep = document.querySelector('input[name="repeats"]:checked');
+    var data = {
+      form: "bug",
+      consent: true,
+      consent_version: testing ? "test" : CONSENT_VERSION,
+      leave_blank: $("leave_blank").value,
+      kind: document.querySelector('input[name="kind"]:checked').value,
+      what_happened: val("what_happened")
+    };
+    if (val("what_doing")) data.what_doing = val("what_doing");
+    if (rep) data.repeats = rep.value;
+    if (val("contact")) data.contact = val("contact");
+    ["game_version", "map", "quest", "place", "frame_rate", "graphics_card"].forEach(function (k) { if (val(k)) data[k] = val(k); });
+
+    var body = new FormData();
+    body.append("data", JSON.stringify(data));
+    if ($("picture").files[0]) body.append("picture", $("picture").files[0]);
+    if ($("log").files[0]) body.append("log", $("log").files[0]);
+
+    var btn = $("send");
+    btn.disabled = true; btn.textContent = "Sending";
+    $("status").textContent = "Sending your report. Please wait.";
+    var out = null;
+    try {
+      var r = await fetch(ENDPOINT, { method: "POST", body: body });
+      out = await r.json();
+    } catch (err) { out = null; }
+    btn.disabled = false; btn.textContent = "Send report";
+    $("status").textContent = "";
+
+    if (out && out.status === "ok") {
+      $("done-msg").textContent = typeof out.number === "number"
+        ? "Got it. This is bug number " + out.number + ". Thank you."
+        : "Got it. Thank you.";
+      var note = $("done-note");
+      if (out.files_kept === false) { note.textContent = "Your report arrived, but a file you added did not. If it matters, send the file to us on Discord."; note.hidden = false; }
+      else { note.hidden = true; }
+      $("formwrap").hidden = true;
+      $("done").classList.add("show"); $("done").focus();
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (out && out.status === "refused" && REASONS[out.reason]) { mark(out.reason); showSummary(); return; }
+    if (out && out.status === "refused" && GENERAL[out.reason]) { general(GENERAL[out.reason]); return; }
+    general("Your report did not send. Check your internet connection and press Send report again. Nothing you typed has been cleared.");
+  });
+
+  $("again").addEventListener("click", function () {
+    // Keep the game details and contact, clear only what describes the last bug.
+    document.querySelectorAll('input[name="kind"],input[name="repeats"]').forEach(function (r) { r.checked = false; });
+    $("what_happened").value = ""; $("what_doing").value = "";
+    $("picture").value = ""; $("log").value = "";
+    $("done").classList.remove("show"); $("formwrap").hidden = false;
+    $("top").focus(); window.scrollTo(0, 0);
+  });
+})();
+</script>
+</body>
+</html>

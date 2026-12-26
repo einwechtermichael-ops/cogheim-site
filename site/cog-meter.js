@@ -13,6 +13,7 @@
     { date: "2026-10-24", kind: "hit",  label: "Walking inside the Drifter while it travels" },
     { date: "2026-11-10", kind: "hit",  label: "The Auger breaches in engine, first pass" },
     { date: "2026-11-12", kind: "hit",  label: "Blackjack assembled in Unreal" },
+    { date: "2026-12-26", kind: "hit",  label: "Shakedown One: first packaged demo build" },
     { date: "2026-12-31", kind: "goal", label: "First closed playtest aboard the Drifter", show: "December 2026" },
     { date: "2027-11-30", kind: "goal", label: "Full production build", show: "November 2027" }
   ];
